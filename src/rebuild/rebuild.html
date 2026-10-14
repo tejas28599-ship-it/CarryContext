@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebuild an export · CarryContext</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<main class="page">
+  <div class="brand">CarryContext</div>
+  <h1>Rebuild an export</h1>
+  <p class="lede">Drop in a ZIP that CarryContext made. It checks the backup inside and regenerates any format, even if the original chat is gone. Nothing is downloaded and nothing leaves your computer.</p>
+
+  <label id="drop" class="drop" tabindex="0">
+    <strong>Drop an export ZIP here</strong>
+    <span class="muted">or click to choose a file</span>
+    <input id="file" type="file" accept=".zip,application/zip" hidden>
+  </label>
+  <div id="error" class="err" role="alert" hidden></div>
+
+  <section id="result" class="card" hidden>
+    <h2 id="r-title"></h2>
+    <div id="r-sub" class="muted small"></div>
+    <dl id="facts" class="facts"></dl>
+    <div id="integrity" class="status"></div>
+
+    <div class="label">Formats</div>
+    <div id="formats" class="chips" role="group" aria-label="Formats"></div>
+    <div class="label-row"><div class="label">Include</div><button id="toggle-all" class="link" type="button"></button></div>
+    <div id="include" class="checks"></div>
+    <div class="label" id="who-label">Messages</div>
+    <div id="who" class="chips" role="radiogroup" aria-labelledby="who-label"></div>
+    <div class="actions">
+      <button id="go" class="btn">Rebuild</button>
+      <button id="same" class="btn secondary">Rebuild exactly as before</button>
+    </div>
+    <div id="progress" class="muted small" aria-live="polite" style="margin-top:10px"></div>
+  </section>
+</main>
+<script type="module" src="rebuild.js"></script>
+</body>
+</html>

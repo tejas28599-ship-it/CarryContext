@@ -1,0 +1,179 @@
+{
+  "title": "Logo ideas for a coffee brand",
+  "create_time": 1760400000.5,
+  "update_time": 1760403600.25,
+  "conversation_id": "68ee1a2b-1111-2222-3333-444455556666",
+  "current_node": "n-assistant-final",
+  "mapping": {
+    "root": { "id": "root", "message": null, "parent": null, "children": ["n-system"] },
+    "n-system": {
+      "id": "n-system",
+      "message": { "id": "n-system", "author": { "role": "system" }, "content": { "content_type": "text", "parts": [""] }, "metadata": { "is_visually_hidden_from_conversation": true } },
+      "parent": "root",
+      "children": ["n-user-1"]
+    },
+    "n-user-1": {
+      "id": "n-user-1",
+      "message": {
+        "id": "n-user-1",
+        "author": { "role": "user" },
+        "create_time": 1760400010,
+        "content": {
+          "content_type": "multimodal_text",
+          "parts": [
+            { "content_type": "image_asset_pointer", "asset_pointer": "file-service://file-sketch01", "width": 800, "height": 600 },
+            "Here's my sketch. Can you suggest logo ideas for **Bean There**? <script>alert(1)</script>"
+          ]
+        },
+        "metadata": {
+          "attachments": [
+            { "id": "file-sketch01", "name": "sketch.png", "mime_type": "image/png", "size": 1234 },
+            { "id": "file-brief02", "name": "brand brief.pdf", "mime_type": "application/pdf", "size": 99999 }
+          ]
+        }
+      },
+      "parent": "n-system",
+      "children": ["n-thoughts"]
+    },
+    "n-thoughts": {
+      "id": "n-thoughts",
+      "message": {
+        "id": "n-thoughts",
+        "author": { "role": "assistant" },
+        "create_time": 1760400020,
+        "content": { "content_type": "thoughts", "thoughts": [{ "summary": "Exploring styles", "content": "Consider warm colors and a bean shape." }] },
+        "metadata": { "model_slug": "gpt-5" }
+      },
+      "parent": "n-user-1",
+      "children": ["n-recap"]
+    },
+    "n-recap": {
+      "id": "n-recap",
+      "message": { "id": "n-recap", "author": { "role": "assistant" }, "content": { "content_type": "reasoning_recap", "content": "Thought for 4s" }, "metadata": {} },
+      "parent": "n-thoughts",
+      "children": ["n-assistant-1"]
+    },
+    "n-assistant-1": {
+      "id": "n-assistant-1",
+      "message": {
+        "id": "n-assistant-1",
+        "author": { "role": "assistant" },
+        "create_time": 1760400030,
+        "recipient": "all",
+        "content": {
+          "content_type": "text",
+          "parts": ["Here are three directions:\n\n1. **Minimal bean**\n2. Retro badge citeturn0search0\n3. Hand-lettered 【4†source】\n\n| Style | Mood |\n|---|---|\n| Minimal | calm |"]
+        },
+        "metadata": {
+          "model_slug": "gpt-5",
+          "content_references": [
+            { "matched_text": "citeturn0search0", "alt": "([Dribbble](https://dribbble.com/tags/coffee))", "items": [{ "title": "Coffee logos on Dribbble", "url": "https://dribbble.com/tags/coffee" }] }
+          ]
+        }
+      },
+      "parent": "n-recap",
+      "children": ["n-code"]
+    },
+    "n-code": {
+      "id": "n-code",
+      "message": {
+        "id": "n-code",
+        "author": { "role": "assistant" },
+        "recipient": "python",
+        "content": { "content_type": "code", "language": "python", "text": "import matplotlib.pyplot as plt\nplt.pie([3,2,1])\nplt.savefig('/mnt/data/palette.csv')" },
+        "metadata": {}
+      },
+      "parent": "n-assistant-1",
+      "children": ["n-exec"]
+    },
+    "n-exec": {
+      "id": "n-exec",
+      "message": {
+        "id": "n-exec",
+        "author": { "role": "tool", "name": "python" },
+        "content": { "content_type": "execution_output", "text": "<Figure size 640x480>" },
+        "metadata": { "aggregate_result": { "messages": [{ "message_type": "image", "image_url": "file-service://file-chart03" }] } }
+      },
+      "parent": "n-code",
+      "children": ["n-assistant-2"]
+    },
+    "n-assistant-2": {
+      "id": "n-assistant-2",
+      "message": {
+        "id": "n-assistant-2",
+        "author": { "role": "assistant" },
+        "recipient": "all",
+        "content": { "content_type": "text", "parts": ["I saved the palette: [Download palette](sandbox:/mnt/data/palette.csv)"] },
+        "metadata": { "model_slug": "gpt-5" }
+      },
+      "parent": "n-exec",
+      "children": ["n-user-2a", "n-user-2b"]
+    },
+    "n-user-2a": {
+      "id": "n-user-2a",
+      "message": { "id": "n-user-2a", "author": { "role": "user" }, "create_time": 1760401000, "content": { "content_type": "text", "parts": ["(old branch) never mind"] }, "metadata": {} },
+      "parent": "n-assistant-2",
+      "children": []
+    },
+    "n-user-2b": {
+      "id": "n-user-2b",
+      "message": { "id": "n-user-2b", "author": { "role": "user" }, "create_time": 1760401100, "content": { "content_type": "text", "parts": ["Make an image of option 1 and draft a landing page."] }, "metadata": {} },
+      "parent": "n-assistant-2",
+      "children": ["n-imagegen"]
+    },
+    "n-imagegen": {
+      "id": "n-imagegen",
+      "message": {
+        "id": "n-imagegen",
+        "author": { "role": "tool", "name": "t2uay3k.sj1i4kz" },
+        "create_time": 1760401200,
+        "content": { "content_type": "multimodal_text", "parts": [{ "content_type": "image_asset_pointer", "asset_pointer": "sediment://file_gen04", "width": 1024, "height": 1024 }, "GPT-4o returned 1 images."] },
+        "metadata": {}
+      },
+      "parent": "n-user-2b",
+      "children": ["n-canvas-create"]
+    },
+    "n-canvas-create": {
+      "id": "n-canvas-create",
+      "message": {
+        "id": "n-canvas-create",
+        "author": { "role": "assistant" },
+        "recipient": "canmore.create_textdoc",
+        "content": { "content_type": "code", "text": "{\"name\": \"Bean There Landing\", \"type\": \"code/react\", \"content\": \"import React, { useState } from 'react';\\nexport default function App(){ const [n,setN]=useState(0); return <button className=\\\"p-4\\\" onClick={()=>setN(n+1)}>Cups: {n}</button>; }\"}" },
+        "metadata": { "model_slug": "gpt-5" }
+      },
+      "parent": "n-imagegen",
+      "children": ["n-canvas-ack"]
+    },
+    "n-canvas-ack": {
+      "id": "n-canvas-ack",
+      "message": { "id": "n-canvas-ack", "author": { "role": "tool", "name": "canmore.create_textdoc" }, "content": { "content_type": "text", "parts": ["Successfully created text document"] }, "metadata": { "canvas": { "textdoc_id": "td-1", "version": 1 } } },
+      "parent": "n-canvas-create",
+      "children": ["n-canvas-update"]
+    },
+    "n-canvas-update": {
+      "id": "n-canvas-update",
+      "message": {
+        "id": "n-canvas-update",
+        "author": { "role": "assistant" },
+        "recipient": "canmore.update_textdoc",
+        "content": { "content_type": "code", "text": "{\"updates\": [{\"pattern\": \"Cups\", \"multiple\": true, \"replacement\": \"Coffees\"}]}" },
+        "metadata": {}
+      },
+      "parent": "n-canvas-ack",
+      "children": ["n-assistant-final"]
+    },
+    "n-assistant-final": {
+      "id": "n-assistant-final",
+      "message": {
+        "id": "n-assistant-final",
+        "author": { "role": "assistant" },
+        "recipient": "all",
+        "content": { "content_type": "text", "parts": ["Done! The landing page is in the canvas."] },
+        "metadata": { "model_slug": "gpt-5" }
+      },
+      "parent": "n-canvas-update",
+      "children": []
+    }
+  }
+}
