@@ -6,17 +6,28 @@ Every export ZIP includes a backup (`_archive/`), so you can rebuild any format 
 
 See [PRD.md](PRD.md) for the product spec (v1 is built; v2, project export, is next).
 
-## Install (development)
+## Install (about 1 minute, no coding needed)
+
+1. **Download** [`CarryContext-v0.1.0.zip`](https://github.com/tejas28599-ship-it/CarryContext/releases/latest/download/CarryContext-v0.1.0.zip) from the [latest release](https://github.com/tejas28599-ship-it/CarryContext/releases/latest).
+2. **Unzip it.** You get a folder called `CarryContext`. Keep it somewhere safe (not in Downloads if you clear that folder): Chrome loads the extension from it.
+3. In Chrome, go to **`chrome://extensions`** (type it in the address bar).
+4. Turn on **Developer mode** (switch in the top right).
+5. Click **Load unpacked** and choose the `CarryContext` folder (the one with `manifest.json` inside).
+6. **Pin it:** click the puzzle-piece icon in Chrome's toolbar, then the pin next to CarryContext.
+7. Open or reload a chat on chatgpt.com, claude.ai or gemini.google.com. The CarryContext button appears at the bottom right.
+
+Works in Chrome and other Chromium browsers (Edge, Brave, Arc).
+
+**Updating:** download the newest ZIP, replace the old folder with the new one, then click the reload icon on the CarryContext card at `chrome://extensions`.
+
+## Build from source (for developers)
 
 ```bash
 npm install
 npm run build
 ```
 
-Then in Chrome:
-1. Open `chrome://extensions`
-2. Turn on **Developer mode** (top right)
-3. Click **Load unpacked** and choose the `dist/` folder
+Then follow steps 3 to 5 above, choosing the `dist/` folder.
 
 If you rebuild, click the reload icon on the CarryContext card, then reload any open chat tabs.
 
